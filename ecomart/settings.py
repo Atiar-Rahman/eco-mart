@@ -35,6 +35,8 @@ INSTALLED_APPS = [
     # Local apps
     'api',
     'users',
+    'products',
+    'core',
 ]
 
 MIDDLEWARE = [
