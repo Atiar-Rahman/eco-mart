@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     # Local apps
     'api',
     'users',
-    'products',
+    # 'products',
     'core',
 ]
 

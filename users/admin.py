@@ -7,8 +7,8 @@ class CustomUserAdmin(UserAdmin):
 
     model = User
 
-    list_display = ('email','first_name','last_name','is_active','role')
-    list_filter = ('is_staff','is_active','role')
+    list_display = ('email','first_name','last_name','is_active')
+    list_filter = ('is_staff','is_active','roles')
 
     fieldsets = (
         (None, {'fields': ('email','password')}),
@@ -29,7 +29,7 @@ class CustomUserAdmin(UserAdmin):
     add_fieldsets = (
         (None, {
             'classes': ('wide',),
-            'fields': ('email','password1','password2','is_staff','is_active','role')
+            'fields': ('email','password1','password2','is_staff','is_active','roles')
         }),
     )
 
