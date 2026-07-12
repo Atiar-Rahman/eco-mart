@@ -27,7 +27,20 @@ class Brand(BaseModel):
         ordering = ['-created_at']
 
     
+class Tag(BaseModel):
 
+    name = models.CharField(
+        max_length=100,
+        unique=True
+    )
+
+    slug = models.SlugField(
+        unique=True
+    )
+
+
+    def __str__(self):
+        return self.name
 
 
 
@@ -72,7 +85,11 @@ class Product(BaseModel):
         choices=StatusChoices.choices,
         default=StatusChoices.DRAFT
     )
-
+    tags = models.ManyToManyField(
+        Tag,
+        related_name="products",
+        blank=True
+    )
 
     def __str__(self):
         return self.name
