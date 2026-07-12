@@ -16,6 +16,7 @@ class BaseModel(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     is_deleted = models.BooleanField(default=False, db_index=True)
+    is_active = models.BooleanField(default=False, db_index=True)
 
     objects = ActiveManager() # only active
     all_objects = models.Manager() # all objects including deleted
