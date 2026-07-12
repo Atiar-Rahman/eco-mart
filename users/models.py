@@ -25,6 +25,49 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.email
+
+class VendorProfile(BaseModel):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="vendor_profile"
+    )
+
+    shop_name = models.CharField(
+        max_length=100
+    )
+
+    shop_address = models.TextField(
+        blank=True
+    )
+    logo = models.ImageField(upload_to='media/images/', null=True, blank=True)
+
+    phone = models.CharField(
+        max_length=20
+    )
+
+    verified = models.BooleanField(
+        default=False
+    )
+    
+class CustomerProfile(BaseModel):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="customer_profile"
+    )
+
+    date_of_birth = models.DateField(
+        null=True,
+        blank=True
+    )
+
+    phone = models.CharField(
+        max_length=20,
+        blank=True
+    )
     
     
 class Role(BaseModel):
