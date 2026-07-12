@@ -1,5 +1,5 @@
 from django.contrib import admin
-from users.models import User,Role
+from users.models import User,Role, Permission
 from django.contrib.auth.admin import UserAdmin
 
 
@@ -39,3 +39,4 @@ class CustomUserAdmin(UserAdmin):
 
 admin.site.register(User, CustomUserAdmin)
 admin.site.register(Role)
+admin.site.register(Permission)

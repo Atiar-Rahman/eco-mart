@@ -1,6 +1,6 @@
 from djoser.serializers import UserCreateSerializer as BaseUserCreateSerializer, UserSerializer as BaseUserSerializer
 from rest_framework import serializers
-from users.models import Role
+from users.models import Role, Permission, VendorProfile, CustomerProfile
 from django.contrib.auth import get_user_model
 
 
@@ -44,11 +44,45 @@ class UserSerializer(BaseUserSerializer):
     
     def get_full_name(self, obj):
         return f"{obj.first_name} {obj.last_name}"
-    
+
+
+class PermissionsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Permission
+        fields = ['id','name','codename']
     
 
 class RoleSerialzier(serializers.ModelSerializer):
+    permissions = PermissionsSerializer(many=True, read_only=True)
+    
     class Meta:
         model = Role
         fields = ['id','name','description','permissions']
         read_only_fields = ['permissions']
+    
+
+
+class VendorProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = VendorProfile
+        fields = ['id','user', 'shop_name','shop_address','logo','phone','verified', 'created_at','updated_at']
+        read_only_fields = ['id','user','verified','created_at','updated_at']
+        
+    
+    def create(self, validated_data):
+        user = self.context['request'].user
+        
+        return VendorProfile.objects.create(user = user, **validated_data)
+
+
+class CustomerProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CustomerProfile
+        fields= ['id','user','date_of_birth','phone','created_at','updated_at']
+        read_only_fields = ['id','user','created_at','updated_at']
+    
+    def create(self, validated_data):
+        user = self.context['request'].user
+        
+        return CustomerProfile.objects.create(user = user, **validated_data)
+    
